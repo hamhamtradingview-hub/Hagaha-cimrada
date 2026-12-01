@@ -150,6 +150,16 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 
 .card{box-shadow:0 2px 12px rgba(11,42,91,.06)}
 .note{background:linear-gradient(160deg,#0b2a5b,#071a3a)}footer{background:#071a3a}
 @media(prefers-reduced-motion:reduce){.hin>div>*,.facts div{animation:none}.tc,.big,details{transition:none}}
+/* ===== Gallery + WhatsApp ===== */
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
+.gal figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 2px 12px rgba(11,42,91,.08);transition:transform .2s}
+.gal figure:hover{transform:translateY(-4px)}.gal svg{display:block;width:100%;height:auto}
+.gal figcaption{padding:.8rem 1rem;font-weight:700;color:var(--green)}
+.wa{position:fixed;right:1rem;bottom:max(1rem,env(safe-area-inset-bottom));z-index:45;display:flex;align-items:center;gap:.5rem;background:#25D366;color:#073b1a;font-weight:800;text-decoration:none;border-radius:40px;padding:.7rem 1.1rem;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.wa svg{width:28px;height:28px;flex:none}
+.top{bottom:calc(max(1rem,env(safe-area-inset-bottom)) + 4.6rem)}
+@media(max-width:560px){.wa span{display:none}.wa{padding:.7rem}}
+.mo .wa{visibility:hidden}
 /* ===== Print: checklist only ===== */
 @media print{header,section:not(#liiska),.note,footer,.np{display:none!important}body{background:#fff;color:#000;font-size:14px}details{break-inside:avoid}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}}
@@ -204,6 +214,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 
 </div></section>
 
 <!-- ===== 2. Umrah ===== -->
+<section id="gallery"><h2 data-k="g_t">Muuqaallo</h2><div class="gal"><figure><svg viewBox="0 0 320 200" role="img" aria-label="Kacbada iyo dadka ku wareegaya / The Kaaba with pilgrims circling"><rect width="320" height="200" fill="#123f87"/><circle cx="262" cy="44" r="16" fill="#cfe1ff"/><circle cx="270" cy="40" r="14" fill="#123f87"/><rect y="168" width="320" height="32" fill="#0b2a5b"/><rect x="122" y="66" width="76" height="86" fill="#0c1424"/><rect x="122" y="86" width="76" height="9" fill="#9cc2ff"/><rect x="152" y="112" width="16" height="40" fill="#2a6fe0"/><ellipse cx="160" cy="160" rx="112" ry="22" fill="none" stroke="#cfe1ff" stroke-width="6" stroke-dasharray="1 9" stroke-linecap="round"/></svg><figcaption data-k="g1"></figcaption></figure><figure><svg viewBox="0 0 320 200" role="img" aria-label="Safa iyo Marwa / Safa and Marwa hills"><rect width="320" height="200" fill="#1d5fd1"/><circle cx="160" cy="48" r="22" fill="#cfe1ff"/><path d="M10 172Q70 70 130 172z" fill="#0b2a5b"/><path d="M190 172Q250 70 310 172z" fill="#0b2a5b"/><path d="M85 150H235" stroke="#fff" stroke-width="3" stroke-dasharray="6 6"/><text x="70" y="192" text-anchor="middle" font-family="Amiri,serif" font-size="22" fill="#fff">الصفا</text><text x="250" y="192" text-anchor="middle" font-family="Amiri,serif" font-size="22" fill="#fff">المروة</text></svg><figcaption data-k="g2"></figcaption></figure><figure><svg viewBox="0 0 320 200" role="img" aria-label="Teendhooyinka Mina / Tents of Mina"><rect width="320" height="200" fill="#0b2a5b"/><circle cx="270" cy="38" r="14" fill="#cfe1ff"/><circle cx="277" cy="34" r="12" fill="#0b2a5b"/><circle cx="50" cy="30" r="2" fill="#fff"/><circle cx="120" cy="52" r="2" fill="#fff"/><circle cx="190" cy="26" r="2" fill="#fff"/><defs><path id="tt" d="M0 0l18-28 18 28z" fill="#fff"/></defs><use href="#tt" x="16" y="120"/><use href="#tt" x="66" y="120"/><use href="#tt" x="116" y="120"/><use href="#tt" x="166" y="120"/><use href="#tt" x="216" y="120"/><use href="#tt" x="266" y="120"/><use href="#tt" x="41" y="160"/><use href="#tt" x="91" y="160"/><use href="#tt" x="141" y="160"/><use href="#tt" x="191" y="160"/><use href="#tt" x="241" y="160"/><use href="#tt" x="16" y="196"/><use href="#tt" x="66" y="196"/><use href="#tt" x="116" y="196"/><use href="#tt" x="166" y="196"/><use href="#tt" x="216" y="196"/><use href="#tt" x="266" y="196"/></svg><figcaption data-k="g3"></figcaption></figure><figure><svg viewBox="0 0 320 200" role="img" aria-label="Buurta Carafo / Mount Arafah"><rect width="320" height="200" fill="#2a6fe0"/><circle cx="252" cy="58" r="22" fill="#cfe1ff"/><path d="M0 172L110 62l60 66 50-38 100 82z" fill="#0b2a5b"/><rect x="106" y="44" width="8" height="20" fill="#fff"/><line x1="10" y1="186" x2="310" y2="186" stroke="#fff" stroke-width="7" stroke-dasharray="1 9" stroke-linecap="round"/></svg><figcaption data-k="g4"></figcaption></figure></div></section>
 <section id="cimrada">
  <h2 data-k="n_u">Cimrada</h2>
  <p class="lead" data-k="u_lead">Tillaabooyinka Cimrada oo is-xigta. Taabo kaarka si aad u aragto faahfaahinta.</p>
@@ -254,6 +265,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 
 <!-- ===== 8. Contact (front-end only) ===== -->
 <section id="xiriir" class="alt">
  <h2 data-k="n_c">Xiriir</h2>
+ <p class="np"><a class="btn" id="waBtn" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;background:#25D366;color:#073b1a" data-k="wa_t">WhatsApp</a></p>
  <form id="cf">
   <label for="cn" data-k="c_n">Magacaaga</label><input id="cn" required>
   <label for="ce" data-k="c_e">Email</label><input id="ce" type="email" required>
@@ -267,11 +279,12 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 
 <div class="note" data-k="disc">Fadlan la tasho culimo aad ku kalsoon tahay si aad u hubiso xukunnada gaarka ah.</div>
 <footer>© Hagaha Cimrada iyo Xajka</footer>
 
+<a class="wa np" id="waFab" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2z"/><path fill="#25D366" d="M8.4 7.4c-.3.3-.6 1-.3 1.9.5 1.5 2.200 3.500 4.100 4.300 1 .4 1.800.3 2.200-.3l.3-.7-1.700-.8-.6.6c-1-.4-2-1.400-2.400-2.400l.6-.6-.8-1.700z"/></svg><span data-k="wa_s">WhatsApp</span></a>
 <button class="top" id="top" aria-label="Top / Kor">↑</button>
 <script>
 /* ===== UI text (Somali / English) ===== */
 const UI={
-skip:["Gudub","Skip to content"],n_l2:["Liiska","Packing"],h_help:["Taabo kaar kasta si aad u furto. Badhanka Aa wuxuu weyneeyaa qoraalka.","Tap any card to open it. The Aa button makes the text bigger."],b_cur:["Lacagta","Currency"],f1:["Wareeg oo Tawaaf ah","Rounds of Tawaf"],f2:["Socod oo Sa'i ah","Laps of Sa'i"],f3:["Dhul Xijjah (Xajka)","Dhul Hijjah (Hajj)"],t_d:["Raadi ducooyinka oo koobi","Search and copy duas"],t_l:["Calaamadee qalabkaaga","Tick off your packing"],t_b:["Xisaabi kharashkaaga","Calculate your costs"],t_f:["Jawaabo su'aalaha badan","Answers to common questions"],n_home:["Guriga","Home"],n_u:["Cimrada","Umrah"],n_h:["Xajka","Hajj"],n_d:["Duco","Duas"],n_l:["Liiska Qalabka","Packing list"],n_b:["Kharash","Budget"],n_f:["Su'aalo","FAQ"],n_c:["Xiriir","Contact"],
+skip:["Gudub","Skip to content"],g_t:["Muuqaallo","Scenes"],g1:["Tawaaf: Kacbada oo la wareegayo","Tawaf around the Kaaba"],g2:["Sa'i: Safa iyo Marwa","Sa'i: Safa and Marwa"],g3:["Mina: teendhooyinka Xajka","Mina: the Hajj tents"],g4:["Carafo: maalinta ugu weyn","Arafah: the greatest day"],wa_t:["WhatsApp-ka nagu soo qor","Message us on WhatsApp"],wa_s:["WhatsApp","WhatsApp"],wa_msg:["Assalaamu calaykum, waxaan rabaa macluumaad ku saabsan Cimrada/Xajka.","Assalamu alaykum, I would like information about Umrah/Hajj."],n_l2:["Liiska","Packing"],h_help:["Taabo kaar kasta si aad u furto. Badhanka Aa wuxuu weyneeyaa qoraalka.","Tap any card to open it. The Aa button makes the text bigger."],b_cur:["Lacagta","Currency"],f1:["Wareeg oo Tawaaf ah","Rounds of Tawaf"],f2:["Socod oo Sa'i ah","Laps of Sa'i"],f3:["Dhul Xijjah (Xajka)","Dhul Hijjah (Hajj)"],t_d:["Raadi ducooyinka oo koobi","Search and copy duas"],t_l:["Calaamadee qalabkaaga","Tick off your packing"],t_b:["Xisaabi kharashkaaga","Calculate your costs"],t_f:["Jawaabo su'aalaha badan","Answers to common questions"],n_home:["Guriga","Home"],n_u:["Cimrada","Umrah"],n_h:["Xajka","Hajj"],n_d:["Duco","Duas"],n_l:["Liiska Qalabka","Packing list"],n_b:["Kharash","Budget"],n_f:["Su'aalo","FAQ"],n_c:["Xiriir","Contact"],
 h_t:["Hagaha Cimrada iyo Xajka","Umrah and Hajj Guide"],
 h_p:["Soo dhawoow. Hagahan wuxuu kuu sharaxayaa tillaabooyinka Cimrada iyo Xajka si fudud oo is-xigta.","Welcome. This guide explains the steps of Umrah and Hajj simply and in order."],
 h_l:["Fiiri liiska qalabka »","See the packing list »"],
@@ -356,7 +369,7 @@ function render(){
  $("langBtn").textContent=lang==="so"?"EN":"SO";
  $("umrah").innerHTML=U.map((s,i)=>`<details><summary><span class="num">${i+1}</span>${L(s.t)}</summary><div><p>${L(s.d)}</p>${s.k!==null?duaHTML(s.k):""}</div></details>`).join("");
  $("hajj").innerHTML=H.map(h=>`<details><summary><span class="badge">${L(h.b)}</span>${L(h.t)}</summary><div><p>${L(h.d)}</p></div></details>`).join("");
- renderSearch();renderList();renderBudget();
+ renderSearch();renderList();renderBudget();waLinks();
 }
 
 /* Search across duas and FAQ */
@@ -417,6 +430,9 @@ addEventListener("scroll",()=>$("top").classList.toggle("show",scrollY>800),{pas
 $("top").onclick=()=>scrollTo({top:0});
 /* Today's Hijri date (works offline, any country) */
 try{$("hj").textContent="Hijri: "+new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}).format(new Date())}catch(e){}
+/* WhatsApp: BEDDEL lambarkan (koodhka wadanka + lambarka, la'aan + ama 0). Tusaale Soomaaliya: 252xxxxxxxxx */
+const WA="252000000000";
+function waLinks(){const u="https://wa.me/"+WA+"?text="+encodeURIComponent(T("wa_msg"));["waFab","waBtn"].forEach(i=>$(i).href=u)}
 render();
 </script>
 </body>
