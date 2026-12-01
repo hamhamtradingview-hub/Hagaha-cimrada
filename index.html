@@ -1,4 +1,30 @@
 <!DOCTYPE html>
+<!--
+ ================= HAGAHA: SIDA LOO BEDDELO WEBSITE-KA =================
+ Faylkan waxaa ku jira 3 qaybood oo waaweyn:
+   1) <style>   = MUUQAALKA (midabka, cabbirka)     -> raadi "QAYBTA CSS"
+   2) <body>    = QAYBAHA BOGGA (HTML)              -> raadi "QAYBTA 1" ilaa "QAYBTA 8"
+   3) <script>  = QORAALKA IYO HAWLAHA (JavaScript) -> raadi "SETTINGS"
+
+ WAXAAD RABTO                         -> RAADI (Ctrl+F)
+   Lambarka WhatsApp                  -> const WA=
+   Midabka weyn (navy)                -> --green:
+   Midabka buluug                     -> --gold:
+   Ducooyin ku dar / beddel           -> const DUAS
+   Tillaabooyinka Cimrada             -> const U
+   Maalmaha Xajka                     -> const H
+   Su'aalaha FAQ                      -> const F
+   Liiska qalabka                     -> const P
+   Kharash (waxyaabaha lagu daro)     -> const B
+   Qoraalka menu-ga/badhamada         -> const UI
+   Sawirrada/muuqaalada (Instagram)   -> const POSTS
+   Ciwaanka bogga                     -> <title>
+
+ XUSUUSO: Ha tirtirin ' " , [ ] { } ( ) markaad qoraal beddelayso,
+ maxaa yeelay waxay kala saaraan qaybaha koodhka. Beddel qoraalka oo kaliya.
+ Marka aad dhammayso: Commit changes (GitHub), kadibna Ctrl+Shift+R.
+ ======================================================================
+-->
 <html lang="so">
 <head>
 <meta charset="utf-8">
@@ -12,7 +38,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Atkinson+Hyperlegible:wght@400;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
 <style>
-/* ===== Colours (light + dark) ===== */
+/* ===== QAYBTA CSS: MUUQAALKA =====
+   Midabada: --green = navy, --green2 / --gold = buluug, --bg = gadaasha, --text = qoraalka.
+   Qaybta :root waa iftiinka, [data-theme=dark] waa habka madow. ===== */
 :root{--green:#0b2a5b;--green2:#1d5fd1;--gold:#2a6fe0;--bg:#ffffff;--soft:#f1f6fd;--text:#0f1b2e;--muted:#4b5b73;--line:#d9e3f2;--card:#ffffff}
 [data-theme=dark]{--green:#8ab8ff;--green2:#5b95f0;--gold:#4d8dff;--bg:#0a1424;--soft:#101d33;--text:#eaf1fc;--muted:#a3b4cc;--line:#22355a;--card:#0e1a2e}
 *{box-sizing:border-box}
@@ -47,7 +75,7 @@ nav a.on{background:var(--green2);color:#fff}[data-theme=dark] nav a.on{color:#0
  .links.open{display:flex;flex-direction:column;justify-content:flex-start;gap:.3rem;position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100vh;height:100dvh;overflow-y:auto;z-index:1;background:var(--bg);padding:6rem 2rem 2rem}
  .links.open a{font:800 1.9rem "Plus Jakarta Sans",sans-serif;padding:.7rem 1rem;border-radius:16px}
 }
-/* ===== Hero ===== */
+/* ----- Hero: qaybta sare ee guriga ----- */
 .hero{background:radial-gradient(circle at 85% 10%,#2a6fe0 0,transparent 45%),linear-gradient(160deg,#0b2a5b,#0a1f45);color:#fff;max-width:none;padding:8rem 1.2rem 6rem;box-shadow:none;clip-path:none}
 .hin{max-width:1040px;margin:auto;display:grid;gap:2.5rem;align-items:center}
 @media(min-width:820px){.hin{grid-template-columns:1.35fr 1fr}}
@@ -70,7 +98,7 @@ summary{display:flex;align-items:center;gap:.8rem}summary::after{content:"+";mar
 .big{display:inline-block;margin:.3rem .6rem .3rem 0;padding:.9rem 2.2rem;font-size:1.2rem;font-weight:700;border-radius:40px;text-decoration:none;min-width:11rem}
 .big.g{background:#2a6fe0;color:#fff}.big.w{background:#fff;color:#0f4a36}
 .hero .lnk{color:#cfe1ff}
-/* ===== Cards (details) ===== */
+/* ----- Kaararka la furo (Cimro, Xaj, Duco, FAQ) ----- */
 details{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 12px rgba(11,42,91,.07);margin:.7rem 0}
 details[open]{border-color:var(--gold)}
 summary{cursor:pointer;padding:1rem 1.1rem;font-weight:700;font-size:1.1rem;color:var(--green)}
@@ -80,11 +108,11 @@ details>div{padding:0 1.1rem 1.1rem}
 .dua{background:var(--soft);border-radius:10px;padding:.8rem 1rem;margin-top:.8rem}
 .cp{background:var(--green2);color:#fff;border:0;border-radius:8px;padding:.45rem .9rem;font:inherit;font-size:.9rem;cursor:pointer;margin-top:.4rem}
 [data-theme=dark] .cp,[data-theme=dark] .badge{color:#07101f}
-/* ===== Timeline ===== */
+/* ----- Timeline-ka Xajka ----- */
 .tl{border-left:4px solid var(--gold);margin-left:.6rem;padding-left:1rem}
 .tl details{margin:1rem 0;position:relative}.tl details::before{content:"";position:absolute;left:calc(-1rem - 9px);top:1.35rem;width:14px;height:14px;border-radius:50%;background:var(--gold);border:3px solid var(--bg)}
 .badge{display:inline-block;background:var(--green2);color:#fff;border-radius:20px;padding:.05rem .7rem;font-size:.85rem;margin-right:.5rem}
-/* ===== Forms ===== */
+/* ----- Foomamka, checklist, kharash ----- */
 input,textarea{width:100%;font:inherit;padding:.7rem .8rem;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text)}
 label{display:block;margin:.8rem 0 .2rem;font-weight:700}
 .bar{height:16px;background:var(--line);border-radius:10px;overflow:hidden;margin:.6rem 0 1rem}
@@ -160,6 +188,24 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 
 .top{bottom:calc(max(1rem,env(safe-area-inset-bottom)) + 4.6rem)}
 @media(max-width:560px){.wa span{display:none}.wa{padding:.7rem}}
 .mo .wa{visibility:hidden}
+/* ===== Xusuus-qorka (Instagram style) ===== */
+.stories{display:flex;gap:1rem;overflow-x:auto;padding:.3rem 0 1.2rem}
+.st{flex:none;text-align:center;background:none;border:0;cursor:pointer;color:var(--text);font:inherit;font-size:.9rem}
+.ring{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:conic-gradient(#3b82f6,#0b2a5b,#3b82f6);padding:3px;margin:0 auto .3rem}
+.ring i{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--bg);font:700 1.5rem Amiri,serif;font-style:normal;color:var(--green)}
+.st.on b{color:var(--gold)}.st.on .ring{box-shadow:0 0 0 3px var(--gold)}
+.feed{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:1.2rem}
+.post{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 2px 12px rgba(11,42,91,.08)}
+.ph-h{display:flex;gap:.7rem;align-items:center;padding:.8rem 1rem}.ph-h small{display:block;color:var(--muted);line-height:1.2}
+.av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#3b82f6,#0b2a5b);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.media img,.media video,.mph{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#000}
+.mph{display:grid;place-items:center;font:700 4rem Amiri,serif;color:#fff}
+.c-u{background:linear-gradient(135deg,#1d5fd1,#0b2a5b)}.c-h{background:linear-gradient(135deg,#3b82f6,#123f87)}.c-m{background:linear-gradient(135deg,#0b2a5b,#2a6fe0)}
+.acts{display:flex;align-items:center;padding:.2rem .5rem}
+.acts button{background:none;border:0;font-size:1.7rem;min-width:48px;min-height:48px;cursor:pointer;color:var(--text)}
+.acts .lk.on{color:var(--gold)}.acts .del{margin-left:auto;font-size:1.3rem}
+.post p,.post .lc,.post small.d{margin:0;padding:0 1rem .5rem}.post .lc{font-weight:700}.post small.d{display:block;color:var(--muted);padding-bottom:1rem}
+.addp{margin-top:1.2rem}.hint2{font-size:.95rem;color:var(--muted)}
 /* ===== Print: checklist only ===== */
 @media print{header,section:not(#liiska),.note,footer,.np{display:none!important}body{background:#fff;color:#000;font-size:14px}details{break-inside:avoid}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}}
@@ -168,7 +214,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 
 <body>
 <a class="skip" href="#main" data-k="skip">Gudub</a>
 
-<!-- ===== Sticky navigation ===== -->
+<!-- ===== MENU-GA SARE (links-yada: beddel qoraalka gudaha <a>...</a>, ama data-k hoos ka beddel gudaha const UI) ===== -->
 <header><nav aria-label="Menu">
  <a class="brand" href="#home">Hagaha</a>
  <div class="links" id="links">
@@ -189,7 +235,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 
 </nav></header>
 
 <main id="main">
-<!-- ===== 1. Home ===== -->
+<!-- ===== QAYBTA 1: GURIGA (ciwaanka weyn, badhamada Cimrada/Xajka, 3 kaar oo xog ah) ===== -->
 <section id="home" class="hero"><div class="hin">
  <div>
   <div class="bismi" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
@@ -206,6 +252,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 
   <div><b>7</b><span data-k="f2">Socod oo Sa'i ah</span></div>
   <div><b>8-13</b><span data-k="f3">Dhul Xijjah (Xajka)</span></div>
  </aside></div></section>
+<!-- ===== 4 KAAR OO KOOBAN (Duco, Liiska, Kharash, Su'aalo): qoraalkooda wuxuu ku jiraa const UI (t_d, t_l, t_b, t_f) ===== -->
 <section id="tools"><div class="tools">
  <a class="tc" href="#duco"><i class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 012-2h12v16H6a2 2 0 00-2 2V5zM18 19v2H6"/></svg></i><b data-k="n_d">Duco</b><span data-k="t_d"></span></a>
  <a class="tc" href="#liiska"><i class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M3.5 6l1.5 1.5L7 5M3.5 12l1.5 1.5L7 11M3.5 18l1.5 1.5L7 17"/></svg></i><b data-k="n_l">Liiska</b><span data-k="t_l"></span></a>
@@ -213,22 +260,24 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 
  <a class="tc" href="#faq"><i class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-.8.6-1.5 1-1.5 2M12 17h.01"/></svg></i><b data-k="n_f">Su'aalo</b><span data-k="t_f"></span></a>
 </div></section>
 
-<!-- ===== 2. Umrah ===== -->
+
+<!-- ===== MUUQAALLO: 4 sawir oo SVG ah. Hoos ku qoran caption-ka: const UI (g1 ilaa g4) ===== -->
 <section id="gallery"><h2 data-k="g_t">Muuqaallo</h2><div class="gal"><figure><svg viewBox="0 0 320 200" role="img" aria-label="Kacbada iyo dadka ku wareegaya / The Kaaba with pilgrims circling"><rect width="320" height="200" fill="#123f87"/><circle cx="262" cy="44" r="16" fill="#cfe1ff"/><circle cx="270" cy="40" r="14" fill="#123f87"/><rect y="168" width="320" height="32" fill="#0b2a5b"/><rect x="122" y="66" width="76" height="86" fill="#0c1424"/><rect x="122" y="86" width="76" height="9" fill="#9cc2ff"/><rect x="152" y="112" width="16" height="40" fill="#2a6fe0"/><ellipse cx="160" cy="160" rx="112" ry="22" fill="none" stroke="#cfe1ff" stroke-width="6" stroke-dasharray="1 9" stroke-linecap="round"/></svg><figcaption data-k="g1"></figcaption></figure><figure><svg viewBox="0 0 320 200" role="img" aria-label="Safa iyo Marwa / Safa and Marwa hills"><rect width="320" height="200" fill="#1d5fd1"/><circle cx="160" cy="48" r="22" fill="#cfe1ff"/><path d="M10 172Q70 70 130 172z" fill="#0b2a5b"/><path d="M190 172Q250 70 310 172z" fill="#0b2a5b"/><path d="M85 150H235" stroke="#fff" stroke-width="3" stroke-dasharray="6 6"/><text x="70" y="192" text-anchor="middle" font-family="Amiri,serif" font-size="22" fill="#fff">الصفا</text><text x="250" y="192" text-anchor="middle" font-family="Amiri,serif" font-size="22" fill="#fff">المروة</text></svg><figcaption data-k="g2"></figcaption></figure><figure><svg viewBox="0 0 320 200" role="img" aria-label="Teendhooyinka Mina / Tents of Mina"><rect width="320" height="200" fill="#0b2a5b"/><circle cx="270" cy="38" r="14" fill="#cfe1ff"/><circle cx="277" cy="34" r="12" fill="#0b2a5b"/><circle cx="50" cy="30" r="2" fill="#fff"/><circle cx="120" cy="52" r="2" fill="#fff"/><circle cx="190" cy="26" r="2" fill="#fff"/><defs><path id="tt" d="M0 0l18-28 18 28z" fill="#fff"/></defs><use href="#tt" x="16" y="120"/><use href="#tt" x="66" y="120"/><use href="#tt" x="116" y="120"/><use href="#tt" x="166" y="120"/><use href="#tt" x="216" y="120"/><use href="#tt" x="266" y="120"/><use href="#tt" x="41" y="160"/><use href="#tt" x="91" y="160"/><use href="#tt" x="141" y="160"/><use href="#tt" x="191" y="160"/><use href="#tt" x="241" y="160"/><use href="#tt" x="16" y="196"/><use href="#tt" x="66" y="196"/><use href="#tt" x="116" y="196"/><use href="#tt" x="166" y="196"/><use href="#tt" x="216" y="196"/><use href="#tt" x="266" y="196"/></svg><figcaption data-k="g3"></figcaption></figure><figure><svg viewBox="0 0 320 200" role="img" aria-label="Buurta Carafo / Mount Arafah"><rect width="320" height="200" fill="#2a6fe0"/><circle cx="252" cy="58" r="22" fill="#cfe1ff"/><path d="M0 172L110 62l60 66 50-38 100 82z" fill="#0b2a5b"/><rect x="106" y="44" width="8" height="20" fill="#fff"/><line x1="10" y1="186" x2="310" y2="186" stroke="#fff" stroke-width="7" stroke-dasharray="1 9" stroke-linecap="round"/></svg><figcaption data-k="g4"></figcaption></figure></div></section>
+<!-- ===== QAYBTA 2: CIMRADA (kaararka waxaa laga sameeyaa const U ee script-ka) ===== -->
 <section id="cimrada">
  <h2 data-k="n_u">Cimrada</h2>
  <p class="lead" data-k="u_lead">Tillaabooyinka Cimrada oo is-xigta. Taabo kaarka si aad u aragto faahfaahinta.</p>
  <div id="umrah"></div>
 </section>
 
-<!-- ===== 3. Hajj + timeline ===== -->
+<!-- ===== QAYBTA 3: XAJKA (timeline; maalmaha waxaa laga sameeyaa const H) ===== -->
 <section id="xajka">
  <h2 data-k="n_h">Xajka</h2>
  <p class="lead" data-k="x_lead">Maalmaha Xajka, 8da ilaa 13ka Dhul Xijjah. Waqtiyada iyo faahfaahinta gaarka ah la tasho culimada.</p>
  <div class="tl" id="hajj"></div>
 </section>
 
-<!-- ===== 4. Duas + search ===== -->
+<!-- ===== QAYBTA 4: DUCO + RAADIN (ducooyinka: const DUAS) ===== -->
 <section id="duco" class="alt">
  <h2 data-k="n_d">Duco</h2>
  <label for="q" data-k="s_l">Raadi duco ama su'aal</label>
@@ -237,7 +286,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 
  <div id="duas"></div>
 </section>
 
-<!-- ===== 5. Packing checklist ===== -->
+<!-- ===== QAYBTA 5: LIISKA QALABKA (waxyaabaha: const P) ===== -->
 <section id="liiska">
  <h2 data-k="n_l">Liiska Qalabka</h2>
  <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="pb"><i id="pbi"></i></div>
@@ -247,7 +296,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 
  <button class="btn" id="reset" style="background:var(--muted)" data-k="reset">Tirtir calaamadaha</button></p>
 </section>
 
-<!-- ===== 6. Budget calculator ===== -->
+<!-- ===== QAYBTA 6: KHARASH XISAABIYE (goobaha: const B) ===== -->
 <section id="kharash" class="alt">
  <h2 data-k="n_b">Kharash Xisaabiye</h2>
  <p class="lead" data-k="b_lead">Geli qiyaasta (USD) si aad u aragto wadarta.</p>
@@ -256,13 +305,30 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 
  <div class="total" aria-live="polite"><span data-k="b_t">Wadarta:</span> <span id="bcur2">USD</span> <span id="btot">0</span></div>
 </section>
 
-<!-- ===== 7. FAQ ===== -->
+<!-- ===== QAYBTA 7: SU'AALO BADAN (const F) ===== -->
 <section id="faq">
  <h2 data-k="n_f">Su'aalo Badan</h2>
  <div id="faqs"></div>
 </section>
 
-<!-- ===== 8. Contact (front-end only) ===== -->
+<!-- ===== XUSUUS-QORKA: qaabka Instagram (stories + feed). Sawirrada/muuqaalada: const POSTS ee script-ka ===== -->
+<section id="xusuus">
+ <h2 data-k="m_t">Xusuus-qorka</h2>
+ <p class="lead" data-k="m_lead"></p>
+ <div class="stories" id="stories"></div>
+ <div class="feed" id="feed"></div>
+ <details class="addp np"><summary data-k="m_add">+ Ku dar xusuustaada</summary><div>
+  <label for="mn" data-k="m_name">Magacaaga</label><input id="mn" maxlength="30">
+  <label for="mcat">Cimro / Xaj / Madiina</label><select id="mcat"><option value="u">Cimro / Umrah</option><option value="h">Xaj / Hajj</option><option value="m">Madiina / Madinah</option></select>
+  <label for="mc" data-k="m_cap">Qoraal gaaban</label><input id="mc" maxlength="140">
+  <label for="mp" data-k="m_photo">Dooro sawir</label><input id="mp" type="file" accept="image/*">
+  <p><button class="btn" id="msave" data-k="m_save">Kaydi</button></p>
+  <p class="hint2" data-k="m_note"></p>
+ </div></details>
+ <p class="np"><a class="btn" id="waMem" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;background:#25D366;color:#073b1a" data-k="m_wa"></a></p>
+</section>
+
+<!-- ===== QAYBTA 8: XIRIIR (foomka waa tusaale; WhatsApp-ku wuxuu isticmaalaa const WA) ===== -->
 <section id="xiriir" class="alt">
  <h2 data-k="n_c">Xiriir</h2>
  <p class="np"><a class="btn" id="waBtn" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;background:#25D366;color:#073b1a" data-k="wa_t">WhatsApp</a></p>
@@ -282,9 +348,14 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 
 <a class="wa np" id="waFab" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2z"/><path fill="#25D366" d="M8.4 7.4c-.3.3-.6 1-.3 1.9.5 1.5 2.200 3.500 4.100 4.300 1 .4 1.800.3 2.200-.3l.3-.7-1.700-.8-.6.6c-1-.4-2-1.400-2.400-2.400l.6-.6-.8-1.700z"/></svg><span data-k="wa_s">WhatsApp</span></a>
 <button class="top" id="top" aria-label="Top / Kor">↑</button>
 <script>
-/* ===== UI text (Somali / English) ===== */
+/* ===== SETTINGS: waxyaabaha aad inta badan beddeli doonto ===== */
+// Lambarka WhatsApp: koodhka wadanka + lambarka, la'aan +, 0 ama meel bannaan. Tusaale Soomaaliya: "252612345678"
+const WA="252000000000";
+
+/* ===== const UI: QORAALKA MENU-GA IYO BADHAMADA (Somali, English) =====
+   Qaabka: furaha:["Soomaali","English"]. Beddel qoraalka gudaha xigashooyinka kaliya. */
 const UI={
-skip:["Gudub","Skip to content"],g_t:["Muuqaallo","Scenes"],g1:["Tawaaf: Kacbada oo la wareegayo","Tawaf around the Kaaba"],g2:["Sa'i: Safa iyo Marwa","Sa'i: Safa and Marwa"],g3:["Mina: teendhooyinka Xajka","Mina: the Hajj tents"],g4:["Carafo: maalinta ugu weyn","Arafah: the greatest day"],wa_t:["WhatsApp-ka nagu soo qor","Message us on WhatsApp"],wa_s:["WhatsApp","WhatsApp"],wa_msg:["Assalaamu calaykum, waxaan rabaa macluumaad ku saabsan Cimrada/Xajka.","Assalamu alaykum, I would like information about Umrah/Hajj."],n_l2:["Liiska","Packing"],h_help:["Taabo kaar kasta si aad u furto. Badhanka Aa wuxuu weyneeyaa qoraalka.","Tap any card to open it. The Aa button makes the text bigger."],b_cur:["Lacagta","Currency"],f1:["Wareeg oo Tawaaf ah","Rounds of Tawaf"],f2:["Socod oo Sa'i ah","Laps of Sa'i"],f3:["Dhul Xijjah (Xajka)","Dhul Hijjah (Hajj)"],t_d:["Raadi ducooyinka oo koobi","Search and copy duas"],t_l:["Calaamadee qalabkaaga","Tick off your packing"],t_b:["Xisaabi kharashkaaga","Calculate your costs"],t_f:["Jawaabo su'aalaha badan","Answers to common questions"],n_home:["Guriga","Home"],n_u:["Cimrada","Umrah"],n_h:["Xajka","Hajj"],n_d:["Duco","Duas"],n_l:["Liiska Qalabka","Packing list"],n_b:["Kharash","Budget"],n_f:["Su'aalo","FAQ"],n_c:["Xiriir","Contact"],
+skip:["Gudub","Skip to content"],m_t:["Xusuus-qorka Cimrada iyo Xajka","Umrah and Hajj Memories"],m_lead:["Muuqaalada iyo sawirrada dadka tegay. Dhex mari si fudud.","Photos and videos from people who have been. Scroll through."],m_all:["Dhammaan","All"],m_u:["Cimro","Umrah"],m_h:["Xaj","Hajj"],m_m:["Madiina","Madinah"],m_add:["+ Ku dar xusuustaada","+ Add your memory"],m_name:["Magacaaga","Your name"],m_cap:["Qoraal gaaban","Short caption"],m_photo:["Dooro sawir","Choose a photo"],m_save:["Kaydi","Save"],m_note:["Sawirkaaga wuxuu ku kaydsan yahay taleefankaaga oo keliya. Si dadka kale u arkaan, WhatsApp noogu soo dir. Ha ku daabicin sawirka qof aan ogolaan.","Your photo is saved on your device only. To let others see it, send it to us on WhatsApp. Do not share anyone's photo without consent."],m_wa:["Noogu soo dir WhatsApp si loo daabaco","Send it on WhatsApp to be published"],m_wamsg:["Assalaamu calaykum, waxaan rabaa inaan ku daabaco sawir/muuqaal Cimro/Xaj. Waan ogolahay in la daabaco.","Assalamu alaykum, I would like to share a photo/video from my Umrah/Hajj. I consent to it being published."],m_none:["Wali ma jiraan xusuusyo.","No memories yet."],m_you:["Xusuustaada (taleefankaaga oo keliya)","Your memory (your device only)"],g_t:["Muuqaallo","Scenes"],g1:["Tawaaf: Kacbada oo la wareegayo","Tawaf around the Kaaba"],g2:["Sa'i: Safa iyo Marwa","Sa'i: Safa and Marwa"],g3:["Mina: teendhooyinka Xajka","Mina: the Hajj tents"],g4:["Carafo: maalinta ugu weyn","Arafah: the greatest day"],wa_t:["WhatsApp-ka nagu soo qor","Message us on WhatsApp"],wa_s:["WhatsApp","WhatsApp"],wa_msg:["Assalaamu calaykum, waxaan rabaa macluumaad ku saabsan Cimrada/Xajka.","Assalamu alaykum, I would like information about Umrah/Hajj."],n_l2:["Liiska","Packing"],h_help:["Taabo kaar kasta si aad u furto. Badhanka Aa wuxuu weyneeyaa qoraalka.","Tap any card to open it. The Aa button makes the text bigger."],b_cur:["Lacagta","Currency"],f1:["Wareeg oo Tawaaf ah","Rounds of Tawaf"],f2:["Socod oo Sa'i ah","Laps of Sa'i"],f3:["Dhul Xijjah (Xajka)","Dhul Hijjah (Hajj)"],t_d:["Raadi ducooyinka oo koobi","Search and copy duas"],t_l:["Calaamadee qalabkaaga","Tick off your packing"],t_b:["Xisaabi kharashkaaga","Calculate your costs"],t_f:["Jawaabo su'aalaha badan","Answers to common questions"],n_home:["Guriga","Home"],n_u:["Cimrada","Umrah"],n_h:["Xajka","Hajj"],n_d:["Duco","Duas"],n_l:["Liiska Qalabka","Packing list"],n_b:["Kharash","Budget"],n_f:["Su'aalo","FAQ"],n_c:["Xiriir","Contact"],
 h_t:["Hagaha Cimrada iyo Xajka","Umrah and Hajj Guide"],
 h_p:["Soo dhawoow. Hagahan wuxuu kuu sharaxayaa tillaabooyinka Cimrada iyo Xajka si fudud oo is-xigta.","Welcome. This guide explains the steps of Umrah and Hajj simply and in order."],
 h_l:["Fiiri liiska qalabka »","See the packing list »"],
@@ -299,7 +370,9 @@ disc:["Fadlan la tasho culimo aad ku kalsoon tahay si aad u hubiso xukunnada gaa
 copy:["Koobi","Copy"],copied:["La koobiyeeyay ✓","Copied ✓"],found:["La helay:","Found:"],
 done:["la buuxiyey","done"],lbl_tr:["Higaadin:","Transliteration:"]};
 
-/* ===== Duas: Arabic, transliteration, meaning ===== */
+/* ===== const DUAS: DUCOOYINKA =====
+   Mid walba: ar = Carabi, tr = higaadin, so = Soomaali, en = English.
+   Si aad u kordhiso: koobi hal bloc {...}, dabadeed ku dar koma (,) ka hor. */
 const DUAS=[
 {ar:"لَبَّيْكَ اللَّهُمَّ عُمْرَةً",tr:"Labbayk Allahumma 'umrah",so:"Waan kuu jawaabay Ilaahayow, Cimro ayaan ku niyoonayaa.",en:"Here I am, O Allah, for Umrah."},
 {ar:"لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ",tr:"Labbayk Allahumma labbayk, labbayka la sharika laka labbayk, innal-hamda wan-ni'mata laka wal-mulk, la sharika lak",so:"Waan kuu jawaabay Ilaahayow, waan kuu jawaabay. Waan kuu jawaabay, shariik ma lihid. Mahad, nicmo iyo mulku adigaa leh, shariik ma lihid.",en:"Here I am, O Allah, here I am. You have no partner, here I am. Praise, favour and sovereignty are Yours. You have no partner."},
@@ -313,7 +386,8 @@ const DUAS=[
 {ar:"اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ",tr:"Allahummaf-tah li abwaba rahmatik",so:"Ilaahayow, iigu fur albaabbada naxariistaada. (Marka Masjidka la gelayo)",en:"O Allah, open for me the doors of Your mercy. (Entering the mosque)"},
 {ar:"سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ",tr:"Subhanal-ladhi sakh-khara lana hadha wa ma kunna lahu muqrinin, wa inna ila Rabbina lamunqalibun",so:"Waa nafaqaysan yahay kan noo hoos keenay tan, innaguna awoodi mayno. Rabbigayagaanna waan ku noqonaynaa. (Duco safarka)",en:"Glory to Him who subjected this to us, and we could not have done it ourselves. To our Lord we shall return. (Travel dua)"}];
 
-/* ===== Umrah steps ===== */
+/* ===== const U: TILLAABOOYINKA CIMRADA =====
+   t = ciwaanka [Soomaali, English]; d = sharaxaad [Soomaali, English]; k = lambarka ducada (0 = ugu horreeya) ama null. */
 const U=[
 {t:["Ihraam iyo Niyyo","Ihram and Niyyah"],d:["Ka dhaq oo nadiifso jidhka, kadibna xiro Ihraamka. Ragga: laba go' oo aan tolnayn. Dumarka: dhar xishood leh. Meeqaatka ku niyoodo Cimrada. Markaad ku jirto Ihraam, waxaa laguu diidan yihiin waxyaabo gaar ah (tusaale: carfoonka cusub, dhaqaha timaha/ciddiyaha, ugaarsiga). Liiska faahfaahsan la tasho culimo.","Bathe and clean yourself, then put on Ihram. Men: two unstitched sheets. Women: modest clothing. Make your intention for Umrah at the Miqat. Certain things are forbidden in Ihram (e.g. new perfume, cutting hair or nails, hunting); ask scholars for the full list."],k:0},
 {t:["Talbiyah","Talbiyah"],d:["Ku celceli Talbiyah ilaa aad Kacbada gaarto oo aad Tawaafka bilaabayso. Ragga waxay dhawaaqaan cod sare, dumarkuna hoos.","Repeat the Talbiyah until you reach the Kaaba and begin Tawaf. Men say it aloud, women quietly."],k:1},
@@ -322,7 +396,8 @@ const U=[
 {t:["Sa'i: Safa iyo Marwa","Sa'i: Safa and Marwa"],d:["Ka bilow Safa, u socod Marwa; tani waa hal. Marwa ka laabo Safa; tani waa laba. Waxay dhammaanaysaa toddobaad Marwa. Sa'iga ku dhamee Marwa.","Start at Safa and walk to Marwa (that is one), back to Safa (two), and finish the seventh at Marwa."],k:5},
 {t:["Xalq / Taqsiir","Halq / Taqsir"],d:["Ragga: timaha dhammaan xiir (Xalq, ka fadilsan) ama gaabi (Taqsiir). Dumarka: waxay gaabiyaan dhamaadka timahooda wax yar. Markaas Cimradu way dhammaatay, Ihraamkana waad ka baxdaa.","Men: shave the whole head (Halq, preferred) or trim (Taqsir). Women: trim a small amount from the ends of the hair. Umrah is then complete and you leave Ihram."],k:null}];
 
-/* ===== Hajj days ===== */
+/* ===== const H: MAALMAHA XAJKA =====
+   b = taariikhda; t = ciwaanka; d = sharaxaadda (labadaba [Soomaali, English]). */
 const H=[
 {b:["8 Dhul Xijjah","8 Dhul Hijjah"],t:["Mina (Yawm at-Tarwiyah)","Mina (Tarwiyah Day)"],d:["Ihraam ku niyoodo Xaj (haddii aadan ku jirin), kadibna aad Mina. Halkaas ku tuko Duhur, Casar, Maqrib, Cishe iyo Subax; salaadaha afar-rakcadleyaasha waa la gaabiyaa.","Enter Ihram for Hajj (if not already) and go to Mina. Pray Dhuhr, Asr, Maghrib, Isha and Fajr there; four-rakah prayers are shortened."]},
 {b:["9 Dhul Xijjah","9 Dhul Hijjah"],t:["Carafo (Arafah)","Arafah"],d:["Maalinta ugu muhiimsan Xajka. Waxaa la joogaa Carafo ilaa qorrax-dhac. Duhur iyo Casar waa la isku soo wada tukadaa oo la gaabiyaa. Maalintan waxaa lagu badiyaa duco, dikri iyo Quraan. Xajka ma jiro la'aanteed joogista Carafo.","The most important day of Hajj. Stay in Arafah until sunset. Dhuhr and Asr are combined and shortened. Make plenty of dua, dhikr and Quran. There is no Hajj without standing at Arafah."]},
@@ -330,7 +405,8 @@ const H=[
 {b:["10 Dhul Xijjah","10 Dhul Hijjah"],t:["Jamaraat, Qurbaan, Xalq, Tawaaf al-Ifaadah","Jamarat, Sacrifice, Halq, Tawaf al-Ifadah"],d:["Maalinta Ciidda. Tuur toddoba dhagax oo Jamrat al-Caqaba ah (Allahu akbar mid kasta). Kadib Qurbaan (Hadi) la xaree, timaha xiir ama gaabi, kadibna Tawaaf al-Ifaadah iyo Sa'i (haddii loo baahan yahay) samee. Isku-xigga waxaa laga yaabaa in la dabcio; la tasho hage kooxdaada.","Day of Eid. Throw seven pebbles at Jamrat al-Aqabah (Allahu akbar with each). Then the sacrifice (Hady), shave or trim, then Tawaf al-Ifadah and Sa'i (where required). The order may be flexible; follow your group's guidance."]},
 {b:["11 - 13 Dhul Xijjah","11 - 13 Dhul Hijjah"],t:["Maalmaha Tashriiq","Days of Tashreeq"],d:["Mina ku hay. Maalin kasta, Duhur kadib, tuur toddobo dhagax oo Jamrad kasta ah (yar, dhexe, weyn). Waad ka degdegi kartaa 12ka, ama waad dib u dhigi kartaa ilaa 13ka. Kahor ka bixitaanka Makka, Tawaaf al-Wadaac samee.","Stay in Mina. Each day after Dhuhr, throw seven pebbles at each Jamrah (small, middle, large). You may leave on the 12th or stay until the 13th. Before leaving Makkah, perform Tawaf al-Wada'."]}];
 
-/* ===== FAQ ===== */
+/* ===== const F: SU'AALAHA BADAN =====
+   q = su'aasha; a = jawaabta (labadaba [Soomaali, English]). */
 const F=[
 {q:["Khaladaadka caadiga ah maxay yihiin?","What are common mistakes?"],a:["Is-riixriixa iyo dadka dhaawaca; qofka kale ha dhibin. Ha u malaynin in ducooyin gaar ah qasab yihiin. Ha ka go'in kooxdaada. Ha iloobin xeerarka Ihraamka. Haddii aad shaki ku jirto, weydii culimo.","Avoid pushing and harming others. Do not assume specific duas are obligatory. Do not get separated from your group. Remember Ihram rules. If unsure, ask a scholar."]},
 {q:["Hage haweenka","Guidance for women"],a:["Dumarku waxay xiraan dhar xishood leh; wejiga iyo gacmaha lama dhegaha xiran Ihraamka. Haddii dumar ku jiraan xaalad dabiici ah (caado), waxay la tashan culimo sida Tawaafka loo maamulo. Mahram iyo xeerarka safarka waxaa lagu hubiyaa culimo iyo hay'adaha Xajka.","Women wear modest clothing. Regarding natural conditions such as menstruation, consult scholars about how Tawaf is handled. Mahram and travel requirements should be confirmed with scholars and Hajj authorities."]},
@@ -338,14 +414,15 @@ const F=[
 {q:["Talooyin caafimaad","Health tips"],a:["Biyo badan cab. Qorrax ka ilaali (koofiyad, mudlah). Maaskaro iyo gacmo-ka-nadiifiye isticmaal. La tasho dhakhtar kahor safarka oo qaado daawooyinkaaga. Tallaalada loo baahan yahay hubi.","Drink plenty of water. Protect yourself from the sun. Use masks and hand sanitiser. See a doctor before travel and carry your medicines. Check required vaccinations."]},
 {q:["Ma jiraa farqi Cimro iyo Xaj dhexdooda?","What is the difference between Umrah and Hajj?"],a:["Cimradu waa wakhti kasta la samayn karaa. Xajku wuxuu leeyahay maalmo go'an (8 ilaa 13 Dhul Xijjah) iyo Carafo.","Umrah can be done at any time. Hajj has fixed days (8th to 13th Dhul Hijjah) including Arafah."]}];
 
-/* ===== Packing list ===== */
+/* ===== const P: LIISKA QALABKA =====
+   c = magaca kooxda; i = liiska waxyaabaha, mid walba [Soomaali, English]. */
 const P=[
 {c:["Dukumentiyada","Documents"],i:[["Baasaboor","Passport"],["Fiisaha","Visa"],["Tigidhka duullimaadka","Flight tickets"],["Xaqiijinta hoteelka","Hotel booking"],["Warqadaha tallaalka","Vaccination papers"]]},
 {c:["Dharka","Clothes"],i:[["Ihraam (ragga)","Ihram (men)"],["Dhar xishood leh","Modest clothing"],["Kabo raaxo leh","Comfortable sandals"],["Koofiyad / mudlah","Hat / umbrella"]]},
 {c:["Caafimaadka","Health"],i:[["Daawooyinka gaarka ah","Personal medicines"],["Maaskaro","Face masks"],["Gacmo-nadiifiye","Hand sanitiser"],["Kareem qorrax","Sunscreen"]]},
 {c:["Lacagta","Money"],i:[["Lacag caddaan ah","Cash"],["Kaarka bangiga","Bank card"],["Lacag sadaqo","Charity money"]]}];
 
-/* ===== Budget items ===== */
+/* ===== const B: GOOBAHA KHARASHKA (mid walba [Soomaali, English]) ===== */
 const B=[["Duullimaad","Flight"],["Hoteel","Hotel"],["Cunto","Food"],["Gaadiid","Transport"],["Kuwo kale","Other"]];
 
 let lang="so";try{lang=localStorage.getItem("lang")||"so"}catch(e){}
@@ -369,7 +446,7 @@ function render(){
  $("langBtn").textContent=lang==="so"?"EN":"SO";
  $("umrah").innerHTML=U.map((s,i)=>`<details><summary><span class="num">${i+1}</span>${L(s.t)}</summary><div><p>${L(s.d)}</p>${s.k!==null?duaHTML(s.k):""}</div></details>`).join("");
  $("hajj").innerHTML=H.map(h=>`<details><summary><span class="badge">${L(h.b)}</span>${L(h.t)}</summary><div><p>${L(h.d)}</p></div></details>`).join("");
- renderSearch();renderList();renderBudget();waLinks();
+ renderSearch();renderList();renderBudget();waLinks();renderMem();
 }
 
 /* Search across duas and FAQ */
@@ -430,9 +507,43 @@ addEventListener("scroll",()=>$("top").classList.toggle("show",scrollY>800),{pas
 $("top").onclick=()=>scrollTo({top:0});
 /* Today's Hijri date (works offline, any country) */
 try{$("hj").textContent="Hijri: "+new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}).format(new Date())}catch(e){}
-/* WhatsApp: BEDDEL lambarkan (koodhka wadanka + lambarka, la'aan + ama 0). Tusaale Soomaaliya: 252xxxxxxxxx */
-const WA="252000000000";
-function waLinks(){const u="https://wa.me/"+WA+"?text="+encodeURIComponent(T("wa_msg"));["waFab","waBtn"].forEach(i=>$(i).href=u)}
+function waLinks(){const u="https://wa.me/"+WA+"?text="+encodeURIComponent(T("wa_msg"));["waFab","waBtn"].forEach(i=>$(i).href=u);$("waMem").href="https://wa.me/"+WA+"?text="+encodeURIComponent(T("m_wamsg"))}
+/* ===== const POSTS: XUSUUSAHA / MUUQAALADA (qaabka Instagram) =====
+   Si aad u daabacdo sawir ama muuqaal dhab ah:
+   1) Sawirka/muuqaalka ku rar GitHub folder "img" (Add file > Upload files, magaca "img/sawir1.jpg").
+   2) Koobi hal bloc {...} hoose, beddel: user (magac), place (goob), cat ("u"=Cimro, "h"=Xaj, "m"=Madiina),
+      type ("img" ama "video"), src ("img/sawir1.jpg"), cap (qoraal), date, likes.
+   3) Haddii src:"" yahay, waxaa muuqda sawir midab leh oo tusaale ah.
+   Daabac oo kaliya sawirro aad ogolaansho u haysid. */
+const POSTS=[
+{id:"p1",user:["Tusaale","Sample"],place:["Makkah","Makkah"],cat:"u",type:"img",src:"",cap:["Tusaale: halkan ku qor xusuustaada. Beddel const POSTS.","Sample: write the caption here. Edit const POSTS."],date:"2026-12-01",likes:0},
+{id:"p2",user:["Tusaale","Sample"],place:["Mina","Mina"],cat:"h",type:"img",src:"",cap:["Tusaale: sawir ama muuqaal Xaj.","Sample: a Hajj photo or video."],date:"2026-12-01",likes:0},
+{id:"p3",user:["Tusaale","Sample"],place:["Madiina","Madinah"],cat:"m",type:"img",src:"",cap:["Tusaale: Masjidka Nabiga (NNKH).","Sample: the Prophet's Mosque."],date:"2026-12-01",likes:0}];
+let mf="all";
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function renderMem(){
+ const ST=[["all","الكل","m_all"],["u","عمرة","m_u"],["h","حج","m_h"],["m","المدينة","m_m"]],AR={u:"عمرة",h:"حج",m:"المدينة"};
+ $("stories").innerHTML=ST.map(x=>`<button class="st ${mf===x[0]?"on":""}" data-f="${x[0]}" aria-pressed="${mf===x[0]}"><span class="ring"><i lang="ar">${x[1]}</i></span><b>${T(x[2])}</b></button>`).join("");
+ const lk=store.get("likes",{});
+ const all=[...store.get("mine",[]).map(m=>({...m,mine:1})),...POSTS].filter(p=>mf==="all"||p.cat===mf);
+ $("feed").innerHTML=all.map(p=>{
+  const nm=esc(L(p.user)),cap=esc(L(p.cap)),on=lk[p.id];
+  const media=p.src?(p.type==="video"?`<video src="${esc(p.src)}" controls playsinline preload="metadata"></video>`:`<img src="${esc(p.src)}" alt="${cap}" loading="lazy">`):`<div class="mph c-${p.cat}" lang="ar" role="img" aria-label="${cap}">${AR[p.cat]}</div>`;
+  return `<article class="post"><div class="ph-h"><span class="av">${nm[0]||"؟"}</span><div><b>${nm}</b><small>${p.mine?T("m_you"):esc(L(p.place))}</small></div></div><div class="media">${media}</div><div class="acts"><button class="lk ${on?"on":""}" data-id="${esc(p.id)}" aria-pressed="${!!on}" aria-label="Like">${on?"♥":"♡"}</button><button class="sh" data-t="${cap}" aria-label="Share">↗</button>${p.mine?`<button class="del" data-del="${esc(p.id)}" aria-label="Delete">✕</button>`:""}</div><div class="lc">${(p.likes||0)+(on?1:0)} ♥</div><p><b>${nm}</b> ${cap}</p><small class="d">${esc(p.date)}</small></article>`}).join("")||`<p>${T("m_none")}</p>`;
+}
+$("stories").addEventListener("click",e=>{const b=e.target.closest(".st");if(b){mf=b.dataset.f;renderMem()}});
+$("feed").addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.classList.contains("lk")){const l=store.get("likes",{});l[b.dataset.id]=!l[b.dataset.id];store.set("likes",l);renderMem()}
+ else if(b.classList.contains("sh")){const d={title:document.title,text:b.dataset.t,url:location.href.split("#")[0]};if(navigator.share)navigator.share(d).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(d.url)}
+ else if(b.classList.contains("del")){store.set("mine",store.get("mine",[]).filter(m=>m.id!==b.dataset.del));renderMem()}});
+/* Ku dar sawir: waa la yareeyaa (800px) oo ku kaydsan yahay taleefanka qofka */
+$("msave").onclick=()=>{
+ const f=$("mp").files[0];if(!f)return;
+ const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{
+  const k=Math.min(1,800/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+  const m=store.get("mine",[]);m.unshift({id:"m"+Date.now(),user:$("mn").value.trim()||"Mehmaan",cat:$("mcat").value,type:"img",src:c.toDataURL("image/jpeg",.75),cap:$("mc").value.trim(),date:new Date().toISOString().slice(0,10),likes:0});
+  store.set("mine",m);$("mc").value="";$("mp").value="";renderMem()};im.src=r.result};r.readAsDataURL(f)};
 render();
 </script>
 </body>
